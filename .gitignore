@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (never commit: Vite bakes VITE_* env vars, including API keys,
+# into the built bundle)
+dist/
+
+# Environment files. API keys live here and must never be committed.
+.env
+.env.*
+!.env.example
+
+# Session artifacts written by the dev-server session log plugin
+sessions.json
+sessions.json.tmp
+sessions.corrupt-*.json
+
+# Logs
+*.log
+
+# OS / editor noise
+.DS_Store

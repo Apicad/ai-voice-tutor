@@ -2,6 +2,8 @@
 
 A browser-based voice tutor for studying toward the Microsoft AI-901 certification exam (Azure AI Fundamentals). You pick a topic, press start, and study out loud: the tutor speaks its lessons through text-to-speech, you answer quiz questions by voice or by clicking, and Claude adapts the session to what you get wrong.
 
+![Home screen: topic picker and session modes](docs/screenshot.jpg)
+
 ## Key features
 
 - **Live Claude tutor.** With an Anthropic API key, Claude teaches each topic from bundled reference notes, poses exam-style check questions after every chunk, judges your answers, re-teaches missed ideas from a different angle, and runs cumulative mini-reviews. Every tutor turn is a structured JSON response (speech, action, question, progress) validated locally before use.

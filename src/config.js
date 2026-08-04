@@ -6,9 +6,9 @@ export const MODEL = 'claude-opus-4-8'
 export const LEARNER_PROFILE = `Describe your learner here: their background, what they
 already know, their baseline score, and their confirmed weak patterns. The tutor reads this
 profile every session and weights its questioning toward the weak areas. Example:
-"The learner is preparing for the AI-901 exam. They know practical LLM engineering but are
-new to Microsoft's terminology. Weak patterns: capability-taxonomy names, matching the six
-responsible AI principles to their official one-line descriptions, and multi-select
+"The learner is preparing for the AI-901 exam. They have a general software background and
+are seeing the exam's official terminology for the first time. Baseline practice score: 55%.
+Weak patterns: mapping scenarios to the right official service names, and multi-select
 questions. Weight questioning roughly 50% toward these."`
 
 export const TEACHING_STYLE = `Warm, encouraging, plain language. Never use jargon without

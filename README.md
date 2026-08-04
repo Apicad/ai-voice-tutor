@@ -42,12 +42,6 @@ Both keys are optional. Without them the app runs scripted lessons with browser 
 
 Speech recognition needs Chrome, Edge, or Safari (Firefox does not ship the Web Speech API's recognition side). Session saving writes `sessions.json` in the project directory and appends to `~/drills/log.txt`; both paths are configurable in `vite-plugin-session-log.js`.
 
-## Screenshot
-
-![Home screen with topic picker and exam countdown](docs/screenshot.png)
-
-*(screenshot placeholder: add `docs/screenshot.png`)*
-
 ## Design notes and what I learned
 
 - **Keep the state machine out of React.** The whole session (speaking, awaiting answer, awaiting Claude, done) lives in a pure reducer, with side effects (speech, API calls) driven by effects keyed on IDs so StrictMode double-mounts and replays cannot double-fire a turn. Almost all of the interesting logic ended up unit-testable without a DOM.

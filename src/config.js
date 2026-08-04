@@ -1,5 +1,5 @@
-// Exam: Monday, August 17, 2026 at 11:30 AM local time (month is 0-based)
-export const EXAM_DATE = new Date(2026, 7, 17, 11, 30, 0)
+// Set your own exam date and time here (month is 0-based)
+export const EXAM_DATE = new Date(2026, 11, 1, 9, 0, 0)
 
 export const MODEL = 'claude-opus-4-8'
 

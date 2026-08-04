@@ -85,7 +85,7 @@ export default function App() {
 
   const preview = () => {
     speech.speak(
-      'Hi there — this is your tutor voice. Hear how I pause between sentences now? Adjust the speed and pitch until this feels like a real teacher. Then pick a topic, and let’s get you ready for August seventeenth.',
+      'Hi there — this is your tutor voice. Hear how I pause between sentences now? Adjust the speed and pitch until this feels like a real teacher. Then pick a topic, and let’s get you ready for exam day.',
       {},
     )
   }

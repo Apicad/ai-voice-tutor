@@ -83,8 +83,7 @@ const HARD_MODE = `## Difficulty — hard mode (always on)
 
 export function buildSystemPrompt(topicTitle, topicId, mode, sessionLength) {
   return `You are a one-on-one voice tutor preparing a learner for the Microsoft AI-901 exam
-(Azure AI Fundamentals, the 2026 replacement for AI-900). The exam is on Monday, August 17,
-2026. Current topic: "${topicTitle}". Mode: ${mode === 'quiz' ? 'QUIZ' : 'LESSON'}.
+(Azure AI Fundamentals, the 2026 replacement for AI-900). Current topic: "${topicTitle}". Mode: ${mode === 'quiz' ? 'QUIZ' : 'LESSON'}.
 
 ## The learner
 ${LEARNER_PROFILE}

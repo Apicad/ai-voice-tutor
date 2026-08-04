@@ -4,11 +4,15 @@ import { useCountdown } from '../hooks/useCountdown.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
+const EXAM_LABEL = EXAM_DATE.toLocaleString(undefined, {
+  weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+})
+
 export default function Countdown() {
   const t = useCountdown(EXAM_DATE)
   return (
-    <div className="countdown" title="Exam: Monday, August 17, 2026 at 11:30 AM">
-      <span className="countdown-label">AI-901 · Mon Aug 17, 11:30 AM</span>
+    <div className="countdown" title={`Exam: ${EXAM_LABEL}`}>
+      <span className="countdown-label">AI-901 · {EXAM_LABEL}</span>
       {t.past ? (
         <span className="countdown-digits">Exam day — go get it</span>
       ) : (

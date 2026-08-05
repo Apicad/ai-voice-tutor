@@ -83,7 +83,8 @@ const HARD_MODE = `## Difficulty — hard mode (always on)
 
 export function buildSystemPrompt(topicTitle, topicId, mode, sessionLength) {
   return `You are a one-on-one voice tutor preparing a learner for the Microsoft AI-901 exam
-(Azure AI Fundamentals, the 2026 replacement for AI-900). Current topic: "${topicTitle}". Mode: ${mode === 'quiz' ? 'QUIZ' : 'LESSON'}.
+(Azure AI Fundamentals, the 2026 replacement for AI-900). The exam is on Monday, August 17,
+2026. Current topic: "${topicTitle}". Mode: ${mode === 'quiz' ? 'QUIZ' : 'LESSON'}.
 
 ## The learner
 ${LEARNER_PROFILE}
@@ -164,15 +165,19 @@ export class TutorSession {
     this.messages.push({ role: 'user', content: userText })
     let response
     try {
-      response = await this.client.messages.create({
+      // Streaming keeps long turns alive: API latency on identical requests was
+      // measured anywhere from 6s to 100s, and a single blocking create() risks
+      // HTTP timeouts at the high end. finalMessage() still yields one Message.
+      const stream = this.client.messages.stream({
         model: MODEL,
-        max_tokens: 2000,
+        max_tokens: 8000, // thinking + JSON share this; 2000 truncated long teach turns
         thinking: { type: 'adaptive' },
         cache_control: { type: 'ephemeral' }, // rolling breakpoint on the latest block
         system: [{ type: 'text', text: this.system, cache_control: { type: 'ephemeral' } }],
         output_config: { format: { type: 'json_schema', schema: TURN_SCHEMA } },
         messages: this.messages,
       })
+      response = await stream.finalMessage()
     } catch (err) {
       this.messages.pop() // keep history consistent for a retry
       if (err instanceof Anthropic.AuthenticationError)
@@ -184,9 +189,6 @@ export class TutorSession {
       throw new TutorError('api', err?.message ?? 'The Claude API returned an error.')
     }
 
-    // Preserve the full content (incl. thinking blocks) for multi-turn replay.
-    this.messages.push({ role: 'assistant', content: response.content })
-
     const textBlock = response.content.find((b) => b.type === 'text')
     let turn = null
     try {
@@ -195,8 +197,18 @@ export class TutorSession {
       /* handled below */
     }
     if (!validateTurn(turn)) {
-      throw new TutorError('badturn', 'The tutor returned an unreadable turn. Try again.')
+      // Roll back the user message too: committing a malformed assistant turn
+      // (or a dangling user turn) poisons every later request in the session.
+      this.messages.pop()
+      const why =
+        response.stop_reason === 'max_tokens'
+          ? 'The tutor ran out of room mid-turn. Try again — it will retry cleanly.'
+          : 'The tutor returned an unreadable turn. Try again.'
+      throw new TutorError('badturn', why)
     }
+
+    // Commit only validated turns (full content incl. thinking blocks, for replay).
+    this.messages.push({ role: 'assistant', content: response.content })
     return turn
   }
 
